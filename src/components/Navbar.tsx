@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Phone, Menu, X, ChevronDown } from "lucide-react";
+import { Phone, Menu, X, ChevronDown, Mail } from "lucide-react";
+
+const FACEBOOK_URL = "https://www.facebook.com/compassroofing.ontario/";
 
 const navLinks = [
   { label: "Services", href: "#services" },
@@ -16,6 +18,18 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [callOpen, setCallOpen] = useState(false);
+  const callRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (callRef.current && !callRef.current.contains(e.target as Node)) {
+        setCallOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -94,20 +108,78 @@ export default function Navbar() {
                   className="text-gray-300 hover:text-[#D4AF37] text-sm font-medium tracking-wide transition-colors duration-200 relative group"
                 >
                   {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
+                  <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#D4AF37] group-hover:w-full transition-all duration-300" />
                 </button>
               ))}
             </nav>
 
             {/* CTA */}
             <div className="hidden lg:flex items-center gap-4">
+              {/* Facebook */}
               <a
-                href="tel:5196365844"
-                className="flex items-center gap-2 text-[#D4AF37] text-sm font-semibold hover:text-[#F1D36B] transition-colors"
+                href={FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="text-gray-400 hover:text-[#D4AF37] transition-colors"
               >
-                <Phone size={16} />
-                519 636 5844
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="w-5 h-5"
+                >
+                  <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                </svg>
               </a>
+              {/* Phone dropdown */}
+              <div className="relative" ref={callRef}>
+                <button
+                  onClick={() => setCallOpen((v) => !v)}
+                  className="flex items-center gap-2 text-[#D4AF37] text-sm font-semibold hover:text-[#F1D36B] transition-colors"
+                >
+                  <Phone size={16} />
+                  519 636 5844
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${callOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+                <AnimatePresence>
+                  {callOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute right-0 top-full mt-3 bg-[#1A1A1D] border border-[#D4AF37]/20 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] p-4 flex flex-col gap-3 z-50 min-w-57.5"
+                    >
+                      <a
+                        href="tel:5196365844"
+                        className="flex items-center gap-2.5 text-white hover:text-[#D4AF37] transition-colors text-sm font-semibold"
+                      >
+                        <Phone size={14} className="text-[#D4AF37] shrink-0" />{" "}
+                        519 636 5844
+                      </a>
+                      <a
+                        href="tel:2269847796"
+                        className="flex items-center gap-2.5 text-white hover:text-[#D4AF37] transition-colors text-sm font-semibold"
+                      >
+                        <Phone size={14} className="text-[#D4AF37] shrink-0" />{" "}
+                        226 984 7796
+                      </a>
+                      <div className="border-t border-white/8 pt-2.5 mt-0.5">
+                        <a
+                          href="mailto:Infcompassroofing@gmail.com"
+                          className="flex items-center gap-2.5 text-gray-400 hover:text-[#D4AF37] transition-colors text-xs"
+                        >
+                          <Mail size={12} className="text-[#D4AF37] shrink-0" />{" "}
+                          Infcompassroofing@gmail.com
+                        </a>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               <button
                 onClick={() => handleNavClick("#contact")}
                 className="bg-[#D4AF37] hover:bg-[#F1D36B] text-[#0B0B0C] font-bold text-sm px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-[0_0_20px_rgba(212,175,55,0.4)]"
@@ -155,6 +227,35 @@ export default function Navbar() {
                 >
                   <Phone size={18} />
                   519 636 5844
+                </a>
+                <a
+                  href="tel:2269847796"
+                  className="flex items-center gap-2 text-[#D4AF37] font-semibold"
+                >
+                  <Phone size={18} />
+                  226 984 7796
+                </a>
+                <a
+                  href="mailto:Infcompassroofing@gmail.com"
+                  className="flex items-center gap-2 text-gray-400 text-sm"
+                >
+                  <Mail size={15} className="text-[#D4AF37]" />
+                  Infcompassroofing@gmail.com
+                </a>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-gray-400 text-sm hover:text-[#D4AF37] transition-colors"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="w-4 h-4 text-[#D4AF37]"
+                  >
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987H7.898V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                  </svg>
+                  Facebook
                 </a>
                 <button
                   onClick={() => handleNavClick("#contact")}

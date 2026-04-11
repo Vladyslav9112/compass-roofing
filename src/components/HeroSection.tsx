@@ -1,8 +1,9 @@
 ﻿"use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Phone, CheckCircle, ArrowRight } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Phone, CheckCircle, ArrowRight, ChevronDown, Mail } from "lucide-react";
 
 const trustBadges = [
   "Fully Insured",
@@ -12,6 +13,19 @@ const trustBadges = [
 ];
 
 export default function HeroSection() {
+  const [callOpen, setCallOpen] = useState(false);
+  const callRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (callRef.current && !callRef.current.contains(e.target as Node)) {
+        setCallOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
   const handleScroll = (href: string) => {
     const el = document.querySelector(href);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -90,13 +104,39 @@ export default function HeroSection() {
                   className="group-hover:translate-x-1 transition-transform"
                 />
               </button>
-              <a
-                href="tel:5196365844"
-                className="flex items-center justify-center gap-2 border border-[#D4AF37]/40 hover:border-[#D4AF37] text-white font-semibold text-base px-8 py-4 rounded-xl transition-all duration-200 hover:bg-[#D4AF37]/8"
-              >
-                <Phone size={18} className="text-[#D4AF37]" />
-                Call Now
-              </a>
+              <div className="relative" ref={callRef}>
+                <button
+                  onClick={() => setCallOpen((v) => !v)}
+                  className="flex items-center justify-center gap-2 border border-[#D4AF37]/40 hover:border-[#D4AF37] text-white font-semibold text-base px-8 py-4 rounded-xl transition-all duration-200 hover:bg-[#D4AF37]/8 w-full"
+                >
+                  <Phone size={18} className="text-[#D4AF37]" />
+                  Call Now
+                  <ChevronDown size={15} className={`text-[#D4AF37] transition-transform duration-200 ${callOpen ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {callOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                      transition={{ duration: 0.15 }}
+                      className="absolute left-0 top-full mt-3 bg-[#1A1A1D] border border-[#D4AF37]/20 rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)] p-4 flex flex-col gap-3 z-50 min-w-60"
+                    >
+                      <a href="tel:5196365844" className="flex items-center gap-2.5 text-white hover:text-[#D4AF37] transition-colors text-sm font-semibold">
+                        <Phone size={14} className="text-[#D4AF37] shrink-0" /> 519 636 5844
+                      </a>
+                      <a href="tel:2269847796" className="flex items-center gap-2.5 text-white hover:text-[#D4AF37] transition-colors text-sm font-semibold">
+                        <Phone size={14} className="text-[#D4AF37] shrink-0" /> 226 984 7796
+                      </a>
+                      <div className="border-t border-white/8 pt-2.5 mt-0.5">
+                        <a href="mailto:Infcompassroofing@gmail.com" className="flex items-center gap-2.5 text-gray-400 hover:text-[#D4AF37] transition-colors text-xs">
+                          <Mail size={12} className="text-[#D4AF37] shrink-0" /> Infcompassroofing@gmail.com
+                        </a>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </motion.div>
 
             <motion.p

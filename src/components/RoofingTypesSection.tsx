@@ -9,7 +9,7 @@ const roofingTypes = [
     desc: "The most popular roofing material in Ontario. Cost-effective, durable, and available in a wide range of styles and colours.",
     badge: "Most Popular",
     color: "#D4AF37",
-    image: "/photo_22_2026-03-23_12-39-50.jpg",
+    image: "/photo_11_2026-03-23_12-39-50.jpg",
   },
   {
     title: "Standing Seam Metal",
@@ -23,14 +23,14 @@ const roofingTypes = [
     desc: "TPO, EPDM, and Torch Down membranes for flat or low-slope roofs on commercial and residential buildings.",
     badge: "Commercial",
     color: "#D4AF37",
-    image: "/photo_3_2026-03-23_12-39-50.jpg",
+    image: "/photo_7_2026-03-23_12-39-50.jpg",
   },
   {
     title: "Skylights",
     desc: "Custom skylight installations and replacements with precision flashing and weatherproof sealing for any roof type.",
     badge: "Add-On",
     color: "#F1D36B",
-    image: "/photo_15_2026-03-23_12-39-50.jpg",
+    image: "/photo_8_2026-03-23_12-39-50.jpg",
   },
   {
     title: "Metal Tile Roofing",

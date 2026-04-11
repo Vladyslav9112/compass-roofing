@@ -5,6 +5,16 @@ import { MapPin, CheckCircle } from "lucide-react";
 
 const areas = [
   "Toronto",
+  "Brampton",
+  "Mississauga",
+  "Markham",
+  "Vaughan",
+  "Richmond Hill",
+  "Oshawa",
+  "Whitby",
+  "Ajax",
+  "Pickering",
+  "Burlington",
   "London",
   "Kitchener",
   "Waterloo",
@@ -18,7 +28,6 @@ const areas = [
   "Sarnia",
   "Barrie",
   "Oakville",
-  "Mississauga",
 ];
 
 export default function ServiceAreaSection() {

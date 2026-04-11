@@ -24,7 +24,7 @@ const services = [
     icon: Wrench,
     title: "Roof Repair",
     text: "Fast and reliable repairs for leaks, storm damage, missing shingles, and structural issues — available 24/7 for emergencies.",
-    image: "/photo_23_2026-03-23_12-39-50.jpg",
+    image: "/photo_6_2026-03-23_12-39-50.jpg",
   },
   {
     icon: Layers,
