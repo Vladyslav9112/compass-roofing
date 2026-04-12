@@ -9,7 +9,7 @@ const roofingTypes = [
     desc: "The most popular roofing material in Ontario. Cost-effective, durable, and available in a wide range of styles and colours.",
     badge: "Most Popular",
     color: "#D4AF37",
-    image: "/photo_11_2026-03-23_12-39-50.jpg",
+    image: "/shingles.jpg",
   },
   {
     title: "Standing Seam Metal",
@@ -33,8 +33,8 @@ const roofingTypes = [
     image: "/photo_8_2026-03-23_12-39-50.jpg",
   },
   {
-    title: "Metal Tile Roofing",
-    desc: "Classic and long-lasting metal tile roofing systems with outstanding aesthetic appeal and weather resistance.",
+    title: "Metal Tile Roofing (Galvalume)",
+    desc: "Galvalume — galvanized steel panels with aluminium-zinc coating. Classic and long-lasting metal tile systems with outstanding aesthetic appeal and weather resistance.",
     badge: "Classic",
     color: "#C9A227",
     image: "/photo_25_2026-03-23_12-39-50.jpg",

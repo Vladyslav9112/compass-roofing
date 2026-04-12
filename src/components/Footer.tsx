@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 
@@ -59,31 +60,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10">
-                <svg
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-full h-full"
-                >
-                  <polygon points="20,4 36,18 4,18" fill="#D4AF37" />
-                  <rect
-                    x="10"
-                    y="18"
-                    width="20"
-                    height="16"
-                    fill="#C9A227"
-                    rx="1"
-                  />
-                  <rect
-                    x="16"
-                    y="24"
-                    width="8"
-                    height="10"
-                    fill="#0B0B0C"
-                    rx="1"
-                  />
-                </svg>
+              <div className="relative w-14 h-14 rounded-lg overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Compass Roofing"
+                  fill
+                  className="object-contain"
+                />
               </div>
               <div>
                 <span className="text-white font-bold text-xl tracking-wide leading-none">

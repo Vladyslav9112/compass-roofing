@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, Menu, X, ChevronDown, Mail } from "lucide-react";
 
@@ -63,31 +64,13 @@ export default function Navbar() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               className="flex items-center gap-3 group"
             >
-              <div className="relative w-10 h-10">
-                <svg
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-full h-full"
-                >
-                  <polygon points="20,4 36,18 4,18" fill="#D4AF37" />
-                  <rect
-                    x="10"
-                    y="18"
-                    width="20"
-                    height="16"
-                    fill="#C9A227"
-                    rx="1"
-                  />
-                  <rect
-                    x="16"
-                    y="24"
-                    width="8"
-                    height="10"
-                    fill="#0B0B0C"
-                    rx="1"
-                  />
-                </svg>
+              <div className="relative w-14 h-14 rounded-lg overflow-hidden">
+                <Image
+                  src="/logo.png"
+                  alt="Compass Roofing"
+                  fill
+                  className="object-contain"
+                />
               </div>
               <div>
                 <span className="text-white font-bold text-xl tracking-wide leading-none">
