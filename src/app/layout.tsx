@@ -9,7 +9,7 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const SITE_URL = "https://compass-roofing.vercel.app";
+const SITE_URL = "https://www.compassroofinginc.ca";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

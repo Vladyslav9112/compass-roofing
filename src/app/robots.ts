@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 
-const SITE_URL = "https://compass-roofing.vercel.app";
+const SITE_URL = "https://www.compassroofinginc.ca";
 
 export default function robots(): MetadataRoute.Robots {
   return {
