@@ -30,7 +30,7 @@ const services = [
     icon: Layers,
     title: "Flat Roof Services",
     text: "Professional flat roofing installation, repair, and waterproofing using TPO, EPDM, and Torch Down systems.",
-    image: "/photo_24_2026-03-23_12-39-50.jpg",
+    image: "/flet-roof.jpg",
   },
   {
     icon: Zap,

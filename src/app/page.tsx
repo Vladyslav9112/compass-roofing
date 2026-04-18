@@ -10,6 +10,7 @@ import FreeEstimateSection from "@/components/FreeEstimateSection";
 import ReferralSection from "@/components/ReferralSection";
 import ReferralDrawer from "@/components/ReferralDrawer";
 import ServiceAreaSection from "@/components/ServiceAreaSection";
+import FAQSection from "@/components/FAQSection";
 import ContactFormSection from "@/components/ContactFormSection";
 import Footer from "@/components/Footer";
 
@@ -28,6 +29,7 @@ export default function Home() {
       <FreeEstimateSection />
       <ReferralSection />
       <ServiceAreaSection />
+      <FAQSection />
       <ContactFormSection />
       <Footer />
     </main>
