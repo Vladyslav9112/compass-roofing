@@ -52,8 +52,8 @@ const services = [
   },
   {
     icon: Shield,
-    title: "Insurance Roofing Support",
-    text: "We work directly with your insurance provider — from damage reports to full restorations covered under your claim.",
+    title: "Standing Seam Metal",
+    text: "We use 16-inch-wide standing seam metal roofing panels, available in both mechanical lock and snap lock systems. Our panels are manufactured in the USA and come with a 40-year manufacturer’s warranty, along with a 10- to 20-year workmanship warranty. We offer a wide variety of styles and colours, so you can choose the perfect option for your home!",
     image: "/photo_29_2026-03-23_12-39-50.jpg",
   },
   {
